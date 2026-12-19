@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Privacy Policy — ClearSLA</title>
+  <meta name="description" content="Privacy Policy for ClearSLA by Pedro Carvalho Apps. 100% Runs on Atlassian Forge with zero external servers and zero personal data collection.">
+  <link rel="canonical" href="https://dayinportugal-coder.github.io/clearsla/privacy.html">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="index.html">
+      <span class="brand-mark">CS</span>
+      <span>ClearSLA</span>
+      <span class="brand-sep">/</span>
+      <span class="brand-sub">for Jira Cloud &amp; JSM</span>
+    </a>
+    <nav class="site-nav">
+      <a href="index.html">Overview</a>
+      <a href="docs.html">Documentation</a>
+      <a href="security.html">Security</a>
+      <a href="privacy.html" aria-current="page">Privacy</a>
+      <a href="terms.html">Terms</a>
+      <a href="support.html">Support</a>
+    </nav>
+  </div>
+</header>
+<main class="container">
+  <span class="badge">Last Updated: December 19, 2026</span>
+  <h1>Privacy Policy</h1>
+  <p class="lead">ClearSLA is built 100% on Atlassian Forge ("Runs on Atlassian"). Your Jira data never leaves Atlassian Cloud.</p>
+
+  <h2>1. Vendor Information</h2>
+  <p>ClearSLA is developed and maintained by <strong>Pedro Carvalho Apps</strong> (contact: <a href="mailto:dayinportugal@gmail.com">dayinportugal@gmail.com</a>).</p>
+
+  <h2>2. Data Processing &amp; Storage</h2>
+  <ul>
+    <li><strong>Zero External Servers:</strong> ClearSLA has no external backend, no external database, and makes zero outbound network calls to third-party APIs.</li>
+    <li><strong>Atlassian Forge Storage Only:</strong> ClearSLA stores only workspace configuration data inside Atlassian-hosted Forge Key-Value Storage (<code>@forge/kvs</code>): SLA rule definitions, business-hours calendars, holiday dates, and deduplication timestamps for breach alert comments (keyed by issue key and rule ID).</li>
+    <li><strong>No Personal Data Stored:</strong> ClearSLA does not store names, email addresses, account IDs, IP addresses, or personal data in Forge storage or anywhere outside Jira. Issue metadata and changelogs are read on-demand from Jira's REST API solely to calculate SLA metrics in real time.</li>
+  </ul>
+
+  <h2>3. Data Retention &amp; Deletion</h2>
+  <p>All app configuration stored in Atlassian Forge storage is scoped strictly to your Jira Cloud site and is automatically governed by Atlassian's Forge data lifecycle and deletion policies when the app is uninstalled.</p>
+
+  <h2>4. GDPR &amp; CCPA Compliance</h2>
+  <p>Because ClearSLA processes data strictly within Atlassian's Cloud boundary without external subprocessors or personal data storage, it supports customer GDPR and CCPA compliance out of the box. For any privacy inquiry, email <a href="mailto:dayinportugal@gmail.com">dayinportugal@gmail.com</a>.</p>
+</main>
+<footer class="site-footer">
+  <div class="footer-inner">
+    <p>&copy; 2026 Pedro Carvalho Apps &middot; ClearSLA for Jira Cloud &amp; JSM &middot; 100% Runs on Atlassian</p>
+    <p><a href="privacy.html">Privacy Policy</a> &middot; <a href="terms.html">Terms of Service</a> &middot; <a href="security.html">Security</a> &middot; <a href="support.html">Support</a></p>
+  </div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Documentation — ClearSLA for Jira Cloud & JSM</title>
+  <meta name="description" content="Setup guide, SLA rule configuration, business-hours calendars, automated breach alerts, and CSV export documentation for ClearSLA.">
+  <link rel="canonical" href="https://dayinportugal-coder.github.io/clearsla/docs.html">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="index.html">
+      <span class="brand-mark">CS</span>
+      <span>ClearSLA</span>
+      <span class="brand-sep">/</span>
+      <span class="brand-sub">for Jira Cloud &amp; JSM</span>
+    </a>
+    <nav class="site-nav">
+      <a href="index.html">Overview</a>
+      <a href="docs.html" aria-current="page">Documentation</a>
+      <a href="security.html">Security</a>
+      <a href="privacy.html">Privacy</a>
+      <a href="terms.html">Terms</a>
+      <a href="support.html">Support</a>
+    </nav>
+  </div>
+</header>
+<main class="container">
+  <span class="badge">Setup &amp; User Guide</span>
+  <h1>ClearSLA Documentation</h1>
+  <p class="lead">Go from install to live business-hours SLA tracking in under 60 seconds.</p>
+
+  <h2>1. Quick Start</h2>
+  <ol>
+    <li>Install <strong>ClearSLA</strong> from the Atlassian Marketplace on your Jira Cloud or Jira Service Management site.</li>
+    <li>Open any Jira project and click <strong>ClearSLA</strong> in the left project sidebar.</li>
+    <li>ClearSLA preloads two starter rules (<em>First Response 4h</em> and <em>Standard Resolution 3d</em>) so your Compliance Dashboard works immediately via retroactive changelog replay.</li>
+    <li>Open any issue in that project to see the live <strong>ClearSLA</strong> card in the right sidebar showing remaining or overdue business time.</li>
+  </ol>
+
+  <h2>2. Configuring SLA Rules</h2>
+  <p>Under <strong>Project Sidebar &rarr; ClearSLA &rarr; SLA Rules</strong>, you can:</p>
+  <ul>
+    <li>Add any of the 3 one-click starter templates (<em>First Response 4h</em>, <em>P1 Bug Resolution 8h</em>, <em>Standard Resolution 3d</em>).</li>
+    <li>Create custom rules specifying <strong>Target Business Hours</strong>, <strong>Start Statuses</strong>, <strong>Pause Statuses</strong> (e.g., <code>Waiting for Customer</code>, <code>On Hold</code>), and <strong>Stop Statuses</strong> (e.g., <code>Done</code>, <code>Resolved</code>, <code>Closed</code>).</li>
+  </ul>
+
+  <h2>3. Business Hours &amp; Holidays</h2>
+  <p>Open the <strong>Business Hours &amp; Holidays</strong> tab to configure working hours (default Mon–Fri, 09:00–18:00), UTC offset in minutes (e.g., <code>-300</code> for UTC-5, <code>+60</code> for UTC+1), and comma-separated holiday dates in <code>YYYY-MM-DD</code> format.</p>
+
+  <h2>4. Status Classification</h2>
+  <ul>
+    <li><strong>On Track:</strong> Active clock, &lt;75% of target business time elapsed.</li>
+    <li><strong>At Risk:</strong> Active clock, &ge;75% and &lt;100% elapsed.</li>
+    <li><strong>Breached:</strong> Active clock, &ge;100% elapsed.</li>
+    <li><strong>Paused:</strong> Issue is currently in a configured pause status.</li>
+    <li><strong>Met:</strong> Reached a stop status within the target time.</li>
+    <li><strong>Breached (Done):</strong> Reached a stop status after exceeding the target time.</li>
+  </ul>
+
+  <h2>5. Automated Labels, Comments &amp; Dashboard Gadget</h2>
+  <ul>
+    <li><strong>Auto-Labeling:</strong> When enabled, ClearSLA applies and removes <code>sla-at-risk</code> and <code>sla-breached</code> labels on issue create/update and during the hourly background scan.</li>
+    <li><strong>Deduplicated Breach Comments:</strong> Optionally posts a single alert comment when an open issue breaches an SLA (tracked in Atlassian Forge storage so an issue is never spammed).</li>
+    <li><strong>Dashboard Gadget:</strong> Add <em>ClearSLA Compliance Summary</em> to any Jira Dashboard for at-a-glance Met %, At Risk, and Breached counts.</li>
+    <li><strong>1-Click CSV Export:</strong> Click <em>Export CSV</em> on the Project Compliance Dashboard to generate an RFC 4180 CSV with spreadsheet formula-injection protection.</li>
+  </ul>
+</main>
+<footer class="site-footer">
+  <div class="footer-inner">
+    <p>&copy; 2026 Pedro Carvalho Apps &middot; ClearSLA for Jira Cloud &amp; JSM &middot; 100% Runs on Atlassian</p>
+    <p><a href="privacy.html">Privacy Policy</a> &middot; <a href="terms.html">Terms of Service</a> &middot; <a href="security.html">Security</a> &middot; <a href="support.html">Support</a></p>
+  </div>
+</footer>
+</body>
+</html>

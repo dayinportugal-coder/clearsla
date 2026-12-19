@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Security & Data Residency — ClearSLA</title>
+  <meta name="description" content="Security architecture, minimal OAuth scopes, and Runs on Atlassian data residency guarantees for ClearSLA.">
+  <link rel="canonical" href="https://dayinportugal-coder.github.io/clearsla/security.html">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="index.html">
+      <span class="brand-mark">CS</span>
+      <span>ClearSLA</span>
+      <span class="brand-sep">/</span>
+      <span class="brand-sub">for Jira Cloud &amp; JSM</span>
+    </a>
+    <nav class="site-nav">
+      <a href="index.html">Overview</a>
+      <a href="docs.html">Documentation</a>
+      <a href="security.html" aria-current="page">Security</a>
+      <a href="privacy.html">Privacy</a>
+      <a href="terms.html">Terms</a>
+      <a href="support.html">Support</a>
+    </nav>
+  </div>
+</header>
+<main class="container">
+  <span class="badge">100% Runs on Atlassian</span>
+  <h1>Security &amp; Data Residency</h1>
+  <p class="lead">ClearSLA is natively eligible for the Atlassian <strong>Runs on Atlassian</strong> program — zero external compute, zero external storage, zero data egress.</p>
+
+  <h2>1. Architecture</h2>
+  <ul>
+    <li><strong>Runtime:</strong> Atlassian Forge <code>nodejs24.x</code> serverless runtime hosted by Atlassian.</li>
+    <li><strong>UI:</strong> Native Atlassian Forge UI Kit (<code>@forge/react</code>) rendered directly inside Jira Cloud using the Atlassian Design System.</li>
+    <li><strong>Storage:</strong> Atlassian-managed Forge KVS (<code>@forge/kvs</code>), tenant-isolated per Jira site and aligned with Atlassian Cloud data residency.</li>
+    <li><strong>Network Egress:</strong> None. The app manifest declares zero external egress domains.</li>
+  </ul>
+
+  <h2>2. Minimal Permission Scopes</h2>
+  <table>
+    <thead>
+      <tr><th>Forge Scope</th><th>Purpose</th></tr>
+    </thead>
+    <tbody>
+      <tr><td><code>read:jira-work</code></td><td>Read issue metadata, status changelogs, and projects to compute business-hours SLAs.</td></tr>
+      <tr><td><code>write:jira-work</code></td><td>Apply/remove <code>sla-at-risk</code> and <code>sla-breached</code> labels and post optional deduplicated breach comments.</td></tr>
+      <tr><td><code>read:jira-user</code></td><td>Display assignee names in SLA compliance dashboards and CSV exports.</td></tr>
+      <tr><td><code>storage:app</code></td><td>Persist SLA rules, business-hours calendars, holidays, and breach alert dedup flags in Forge KVS.</td></tr>
+    </tbody>
+  </table>
+
+  <h2>3. Vulnerability Disclosure</h2>
+  <p>To report a security issue, email <a href="mailto:dayinportugal@gmail.com">dayinportugal@gmail.com</a> with "ClearSLA Security" in the subject line. We acknowledge all reports within 2 business days.</p>
+</main>
+<footer class="site-footer">
+  <div class="footer-inner">
+    <p>&copy; 2026 Pedro Carvalho Apps &middot; ClearSLA for Jira Cloud &amp; JSM &middot; 100% Runs on Atlassian</p>
+    <p><a href="privacy.html">Privacy Policy</a> &middot; <a href="terms.html">Terms of Service</a> &middot; <a href="security.html">Security</a> &middot; <a href="support.html">Support</a></p>
+  </div>
+</footer>
+</body>
+</html>

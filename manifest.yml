@@ -1,0 +1,72 @@
+modules:
+  jira:issueContext:
+    - key: clearsla-issue-context
+      resource: issue-context-ui
+      render: native
+      resolver:
+        function: clearsla-resolver
+      title: ClearSLA
+      label: SLA Status
+  jira:projectPage:
+    - key: clearsla-project-page
+      resource: project-page-ui
+      render: native
+      resolver:
+        function: clearsla-resolver
+      title: ClearSLA
+  jira:globalPage:
+    - key: clearsla-global-page
+      resource: global-page-ui
+      render: native
+      resolver:
+        function: clearsla-resolver
+      title: ClearSLA
+  jira:dashboardGadget:
+    - key: clearsla-dashboard-gadget
+      title: ClearSLA Compliance Summary
+      description: Live SLA compliance metrics — Met %, At Risk, and Breached issue counts.
+      thumbnail: resource:clearsla-assets;clearsla-icon.svg
+      resource: dashboard-gadget-ui
+      render: native
+      resolver:
+        function: clearsla-resolver
+  trigger:
+    - key: clearsla-issue-trigger
+      function: clearsla-trigger-fn
+      events:
+        - avi:jira:created:issue
+        - avi:jira:updated:issue
+  scheduledTrigger:
+    - key: clearsla-hourly-scan
+      function: clearsla-scheduled-fn
+      interval: hour
+  function:
+    - key: clearsla-resolver
+      handler: index.handler
+    - key: clearsla-trigger-fn
+      handler: index.onIssueEvent
+    - key: clearsla-scheduled-fn
+      handler: index.onHourlyScan
+resources:
+  - key: issue-context-ui
+    path: src/frontend/issueContext.tsx
+  - key: project-page-ui
+    path: src/frontend/projectPage.tsx
+  - key: global-page-ui
+    path: src/frontend/globalPage.tsx
+  - key: dashboard-gadget-ui
+    path: src/frontend/dashboardGadget.tsx
+  - key: clearsla-assets
+    path: static/assets
+permissions:
+  scopes:
+    - read:jira-work
+    - write:jira-work
+    - read:jira-user
+    - storage:app
+app:
+  licensing:
+    enabled: true
+  runtime:
+    name: nodejs24.x
+  id: ari:cloud:ecosystem::app/fbb52b31-b7e0-4768-aeeb-43a5375fd5d7
