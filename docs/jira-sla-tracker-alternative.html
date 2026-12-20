@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta name="google-site-verification" content="v2spxX30j-b6AgqfJEBOlAKYv5u5RGlog5oxNXusThg" />
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Jira Cloud SLA Tracker — Lightweight Time to SLA Alternative for Jira Software &amp; JSM | ClearSLA</title>
+  <meta name="description" content="Compare ClearSLA vs heavier legacy Jira SLA apps. Business-hours SLA tracking, pause rules, retroactive changelog replay, breach alerts, and RFC 4180 CSV export — 100% Runs on Atlassian.">
+  <link rel="canonical" href="https://dayinportugal-coder.github.io/clearsla/jira-sla-tracker-alternative.html">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Jira Cloud SLA Tracker — Lightweight Time to SLA Alternative for Jira Software &amp; JSM">
+  <meta property="og:description" content="Deterministic business-hours SLA tracking for both Jira Software and JSM in 60 seconds, running 100% on Atlassian Forge with zero external servers.">
+  <meta property="og:url" content="https://dayinportugal-coder.github.io/clearsla/jira-sla-tracker-alternative.html">
+  <meta property="og:site_name" content="ClearSLA by Pedro Carvalho Apps">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "SoftwareApplication",
+      "name": "ClearSLA for Jira Cloud & JSM",
+      "applicationCategory": "BusinessApplication",
+      "operatingSystem": "Atlassian Jira Cloud",
+      "url": "https://dayinportugal-coder.github.io/clearsla/",
+      "publisher": {
+        "@type": "Organization",
+        "name": "Pedro Carvalho Apps",
+        "email": "dayinportugal@gmail.com"
+      },
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD",
+        "description": "Free up to 10 users; $1.05/user/month (11-100), $0.95 (101-250), $0.55 (251-1,000), $0.20 (1,001+); annual 10x monthly via Atlassian Marketplace."
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Does ClearSLA work in Jira Software as well as Jira Service Management (JSM)?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. ClearSLA works across both Jira Software projects (for example, engineering bug-fix SLAs and internal ops queues) and Jira Service Management projects."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can ClearSLA calculate SLAs for existing Jira issues?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. ClearSLA replays native Jira status transition changelogs retroactively so existing issues immediately reflect accurate business-hours elapsed time, pause windows, and breach status."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How does ClearSLA handle data residency and security?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "ClearSLA is built 100% on Atlassian Forge (nodejs24.x and @forge/kvs) under the Runs on Atlassian model. There are zero external servers, zero third-party databases, and zero data egress."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="index.html">
+      <span class="brand-mark">CS</span>
+      <span>ClearSLA</span>
+      <span class="brand-sep">/</span>
+      <span class="brand-sub">for Jira Cloud &amp; JSM</span>
+    </a>
+    <nav class="site-nav">
+      <a href="index.html">Overview</a>
+      <a href="docs.html">Documentation</a>
+      <a href="guides/index.html">Guides</a>
+      <a href="jira-sla-tracker-alternative.html" aria-current="page">Comparison</a>
+      <a href="security.html">Security</a>
+      <a href="privacy.html">Privacy</a>
+      <a href="terms.html">Terms</a>
+      <a href="support.html">Support</a>
+    </nav>
+  </div>
+</header>
+
+<main class="container">
+  <span class="badge">Jira Cloud &amp; JSM Comparison &middot; Runs on Atlassian</span>
+  <h1>Jira Cloud SLA Tracker: A Lightweight Alternative to Heavy Legacy SLA Apps</h1>
+  <p class="lead">
+    Many engineering and operations teams need accurate business-hours SLA tracking in Jira Software or Jira Service
+    Management without configuring complex rule matrices or routing issue data through third-party servers. ClearSLA
+    brings starter SLA templates, pause rules, retroactive changelog replay, and compliance CSV exports natively inside
+    Atlassian Forge.
+  </p>
+
+  <div class="cta-row">
+    <a class="btn primary" href="docs.html">Read Setup Guide</a>
+    <a class="btn" href="security.html">Security &amp; Data Residency</a>
+    <a class="btn" href="support.html">Contact Support</a>
+  </div>
+
+  <h2>ClearSLA vs. Legacy Jira SLA Suites &amp; Built-in JSM SLAs</h2>
+  <p>
+    Legacy Marketplace apps like Time to SLA offer extensive enterprise customization across dozens of calendars,
+    multi-metric notifications, and legacy Connect integrations. Meanwhile, Jira's built-in SLA feature is limited to
+    Jira Service Management projects. ClearSLA is designed for teams that want fast, deterministic SLA tracking across
+    both Jira Software and JSM with zero external hosting.
+  </p>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Evaluation Criteria</th>
+        <th>ClearSLA (Runs on Atlassian)</th>
+        <th>Legacy SLA Suites (Category)</th>
+        <th>Built-in JSM SLAs</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>Works in Jira Software?</strong></td>
+        <td>Yes — works in both Jira Software and JSM projects</td>
+        <td>Yes</td>
+        <td>No — JSM projects only</td>
+      </tr>
+      <tr>
+        <td><strong>Setup Speed</strong></td>
+        <td>60-second starter templates (First Response 4h, P1 Bug Resolution 8h, Standard Resolution 3d) + custom rules</td>
+        <td>Broader configuration surface across calendars, goals, and notifier rules</td>
+        <td>Per-service-project JQL goal configuration</td>
+      </tr>
+      <tr>
+        <td><strong>Retroactive Replay</strong></td>
+        <td>Included — replays native Jira status changelogs on existing issues</td>
+        <td>Often requires manual recalculation jobs</td>
+        <td>Limited recalculation options</td>
+      </tr>
+      <tr>
+        <td><strong>Business Hours &amp; Holidays</strong></td>
+        <td>Configurable working days, daily shifts, UTC timezone offsets, custom holidays &amp; pause statuses</td>
+        <td>Supported</td>
+        <td>Supported in JSM calendars</td>
+      </tr>
+      <tr>
+        <td><strong>Issue Visibility &amp; Alerts</strong></td>
+        <td>Native Atlassian Design System panel badges (On Track, At Risk, Breached, Paused, Met), auto labels (<code>sla-at-risk</code> / <code>sla-breached</code>) &amp; optional deduplicated breach comments</td>
+        <td>Custom fields, panels, and external notification channels</td>
+        <td>JSM sidebar SLA panel</td>
+      </tr>
+      <tr>
+        <td><strong>Hosting &amp; Data Residency</strong></td>
+        <td>100% Atlassian Forge (<code>nodejs24.x</code> + <code>@forge/kvs</code>); zero external servers or egress</td>
+        <td>Often vendor-hosted cloud infrastructure</td>
+        <td>Atlassian-hosted</td>
+      </tr>
+      <tr>
+        <td><strong>Compliance Reporting</strong></td>
+        <td>Project view, cross-project global overview, Jira Dashboard Gadget &amp; 1-click RFC 4180 CSV export</td>
+        <td>Suite-specific reports &amp; gadgets</td>
+        <td>JSM project reports</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h2>Transparent ClearSLA Pricing (Atlassian Marketplace)</h2>
+  <p>Free for teams up to 10 users, with a 30-day free trial on paid tiers:</p>
+  <table>
+    <thead>
+      <tr>
+        <th>Atlassian Cloud User Tier</th>
+        <th>Monthly Price</th>
+        <th>Annual Price (10&times; Monthly)</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td>Up to 10 users</td><td><strong>Free ($0)</strong></td><td><strong>Free ($0)</strong></td></tr>
+      <tr><td>11 &ndash; 100 users</td><td><strong>$1.05</strong> / user / month</td><td><strong>$10.50</strong> / user / year</td></tr>
+      <tr><td>101 &ndash; 250 users</td><td><strong>$0.95</strong> / user / month</td><td><strong>$9.50</strong> / user / year</td></tr>
+      <tr><td>251 &ndash; 1,000 users</td><td><strong>$0.55</strong> / user / month</td><td><strong>$5.50</strong> / user / year</td></tr>
+      <tr><td>1,001+ users</td><td><strong>$0.20</strong> / user / month</td><td><strong>$2.00</strong> / user / year</td></tr>
+    </tbody>
+  </table>
+
+  <h2>Frequently Asked Questions</h2>
+  <h3>How does ClearSLA handle "Waiting for Customer" or paused statuses?</h3>
+  <p>
+    You can configure pause statuses per SLA rule so elapsed business time stops automatically whenever an issue moves
+    to a waiting status and resumes cleanly when work continues.
+  </p>
+
+  <h3>Can we track SLA compliance across multiple Jira projects at once?</h3>
+  <p>
+    Yes. ClearSLA includes project-level views, a cross-project global compliance overview, a native Jira Dashboard
+    Gadget, and one-click RFC 4180 CSV export.
+  </p>
+
+  <h3>Who provides support for ClearSLA?</h3>
+  <p>
+    Direct written support is provided by Pedro Carvalho Apps at <a href="mailto:dayinportugal@gmail.com">dayinportugal@gmail.com</a>.
+  </p>
+</main>
+
+<footer class="site-footer">
+  <div class="footer-inner">
+    <p>&copy; 2026 Pedro Carvalho Apps &middot; ClearSLA for Jira Cloud &amp; JSM &middot; 100% Runs on Atlassian</p>
+    <p>
+      <a href="docs.html">Documentation</a> &middot;
+      <a href="jira-sla-tracker-alternative.html">Comparison</a> &middot;
+      <a href="privacy.html">Privacy Policy</a> &middot;
+      <a href="terms.html">Terms of Service</a> &middot;
+      <a href="security.html">Security</a> &middot;
+      <a href="support.html">Support</a>
+    </p>
+  </div>
+</footer>
+</body>
+</html>
