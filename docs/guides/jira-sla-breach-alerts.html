@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Jira SLA Breach Alerts, Dashboard Gadget & CSV Compliance Reports — ClearSLA</title>
+  <meta name="description" content="Prevent missed SLAs in Jira Cloud and JSM with automatic sla-at-risk and sla-breached labels, deduplicated breach comments, Dashboard Gadgets, and 1-click CSV exports." />
+  <link rel="canonical" href="https://dayinportugal-coder.github.io/clearsla/guides/jira-sla-breach-alerts.html" />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="Jira SLA Breach Alerts, Dashboard Gadget & CSV Compliance Reports — ClearSLA" />
+  <meta property="og:description" content="Prevent missed SLAs in Jira Cloud and JSM with automatic sla-at-risk and sla-breached labels, deduplicated breach comments, Dashboard Gadgets, and 1-click CSV exports." />
+  <meta property="og:url" content="https://dayinportugal-coder.github.io/clearsla/guides/jira-sla-breach-alerts.html" />
+  <link rel="stylesheet" href="../guides.css" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Automated Jira SLA Breach Alerts & Compliance CSV Reporting","description":"Prevent missed SLAs in Jira Cloud and JSM with automatic sla-at-risk and sla-breached labels, deduplicated breach comments, Dashboard Gadgets, and 1-click CSV exports.","datePublished":"2026-12-20","dateModified":"2026-12-20","author":{"@type":"Person","name":"Pedro Carvalho"},"publisher":{"@type":"Organization","name":"Pedro Carvalho Apps"},"mainEntityOfPage":"https://dayinportugal-coder.github.io/clearsla/guides/jira-sla-breach-alerts.html"}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How can I trigger Slack or email alerts when an issue is at risk of breaching SLA?","acceptedAnswer":{"@type":"Answer","text":"ClearSLA automatically adds sla-at-risk and sla-breached labels to Jira issues, which you can pair with native Jira Automation rules to send Slack, Teams, or email notifications."}},{"@type":"Question","name":"Does ClearSLA export SLA compliance data to CSV?","acceptedAnswer":{"@type":"Answer","text":"Yes. ClearSLA includes 1-click CSV compliance exports directly from the project Compliance Dashboard."}}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"ClearSLA","item":"https://dayinportugal-coder.github.io/clearsla/"},{"@type":"ListItem","position":2,"name":"Guides","item":"https://dayinportugal-coder.github.io/clearsla/guides/"},{"@type":"ListItem","position":3,"name":"Automated Jira SLA Breach Alerts & Compliance CSV Reporting","item":"https://dayinportugal-coder.github.io/clearsla/guides/jira-sla-breach-alerts.html"}]}</script>
+</head>
+<body>
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="../index.html">
+      <span class="brand-mark">CS</span>
+      <span>ClearSLA</span>
+      <span class="brand-sub">for Jira Cloud & JSM</span>
+    </a>
+    <nav class="site-nav" aria-label="Primary">
+      <a href="../index.html">Overview</a>
+      <a href="../docs.html">Documentation</a>
+      <a href="../guides/index.html" aria-current="page">Guides</a>
+      <a href="../security.html">Security</a>
+      <a href="../support.html">Support</a>
+    </nav>
+  </div>
+</header>
+<main class="container">
+  <div class="breadcrumb"><a href="../index.html">ClearSLA</a> / <a href="./index.html">Guides</a></div>
+  <span class="eyebrow">SLA Alerts & Reporting Guide</span>
+  <h1>Automated Jira SLA Breach Alerts & Compliance CSV Reporting</h1>
+  <p class="lead">Discovering an SLA breach in a Friday retrospective is too late. Proactive labels, deduplicated issue alerts, and live Jira Dashboard Gadgets let teams intervene while tickets are still At Risk.</p>
+  <div class="meta">Updated December 20, 2026 &middot; ClearSLA for Jira Cloud & Jira Service Management &middot; 100% Runs on Atlassian</div>
+
+  
+  <h2>How to build an automated SLA escalation loop in Jira Cloud</h2>
+  <ol>
+    <li><strong>Automatic status labels:</strong> ClearSLA automatically applies <code>sla-at-risk</code> and <code>sla-breached</code> labels to issues so you can drive native Jira Automation rules, Slack/Teams webhooks, or queue filters without custom scripting.</li>
+    <li><strong>Optional deduplicated breach comments:</strong> Notify assignees or watchers once when an SLA crosses into breach — without spamming the issue timeline on every update.</li>
+    <li><strong>Jira Dashboard Gadget:</strong> Pin ClearSLA's native gadget onto your team's Jira Dashboard so leads see live On Track, At Risk, Breached, Paused, and Met counts at a glance.</li>
+    <li><strong>1-click CSV compliance export:</strong> Export clean compliance reports for customer QBRs or internal ITIL reviews directly from the project Compliance Dashboard.</li>
+  </ol>
+
+  <figure class="screenshot">
+    <img src="../assets/highlight-3-compliance-dashboard.png" alt="ClearSLA Compliance Dashboard and CSV export in Jira Cloud" loading="lazy" />
+    <figcaption>Monitor project-wide SLA compliance and export 1-click CSV reports — 100% Runs on Atlassian with zero external servers.</figcaption>
+  </figure>
+
+  <div class="callout">
+    <strong>Zero external servers:</strong> ClearSLA runs 100% on Atlassian Forge (<code>nodejs24.x</code> + <code>@forge/kvs</code>). Your Jira tickets, customer metadata, and SLA metrics never leave your Atlassian Cloud tenant.
+  </div>
+
+  <h2>Related guide</h2>
+  <ul>
+    <li><a href="./jira-sla-tracking.html">Jira Cloud &amp; JSM SLA Tracking: Business Hours, Pause Rules &amp; Retroactive Replay</a></li>
+  </ul>
+
+  <h2>Frequently Asked Questions</h2>
+  <div class="faq-item"><h3>How can I trigger Slack or email alerts when an issue is at risk of breaching SLA?</h3><p>ClearSLA automatically adds sla-at-risk and sla-breached labels to Jira issues, which you can pair with native Jira Automation rules to send Slack, Teams, or email notifications.</p></div>
+  <div class="faq-item"><h3>Does ClearSLA export SLA compliance data to CSV?</h3><p>Yes. ClearSLA includes 1-click CSV compliance exports directly from the project Compliance Dashboard.</p></div>
+
+  <div class="cta-box">
+    <h2>About ClearSLA for Jira Cloud & Jira Service Management</h2>
+    <p>ClearSLA is built 100% on Atlassian Forge (<strong>Runs on Atlassian</strong>) with zero external servers and zero data egress. Currently submitted for Atlassian Marketplace review &mdash; email <a href="mailto:dayinportugal@gmail.com">dayinportugal@gmail.com</a> for release notification or technical documentation questions.</p>
+    <div class="cta-actions">
+      <a class="btn btn-primary" href="../docs.html">Read full documentation</a>
+      <a class="btn btn-secondary" href="../security.html">Security &amp; data residency</a>
+    </div>
+  </div>
+</main>
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-links">
+      <a href="../index.html">Overview</a>
+      <a href="../docs.html">Documentation</a>
+      <a href="../guides/index.html">Guides</a>
+      <a href="../security.html">Security</a>
+      <a href="../privacy.html">Privacy</a>
+      <a href="../terms.html">Terms</a>
+      <a href="../support.html">Support</a>
+    </div>
+    <div>More B2B apps by Pedro Carvalho Apps:
+      <a href="https://dayinportugal-coder.github.io/clearsubitems-docs/">ClearSubitems (monday.com)</a> &middot; <a href="https://dayinportugal-coder.github.io/epicpivot/">EpicPivot (Jira)</a> &middot; <a href="https://dayinportugal-coder.github.io/clearapprove/">ClearApprove (Confluence)</a> &middot; <a href="https://dayinportugal-coder.github.io/clearcheck/">ClearCheck (Jira)</a>
+    </div>
+    <div>Vendor: Pedro Carvalho Apps &middot; <a href="mailto:dayinportugal@gmail.com">dayinportugal@gmail.com</a></div>
+  </div>
+</footer>
+</body>
+</html>

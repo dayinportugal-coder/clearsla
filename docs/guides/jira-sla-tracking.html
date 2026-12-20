@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Jira Cloud & JSM Business-Hours SLA Tracking Guide — ClearSLA</title>
+  <meta name="description" content="Track business-hours SLAs in Jira Software and Jira Service Management in 60 seconds with retroactive changelog replay, Waiting for Customer pauses, and holiday calendars." />
+  <link rel="canonical" href="https://dayinportugal-coder.github.io/clearsla/guides/jira-sla-tracking.html" />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="Jira Cloud & JSM Business-Hours SLA Tracking Guide — ClearSLA" />
+  <meta property="og:description" content="Track business-hours SLAs in Jira Software and Jira Service Management in 60 seconds with retroactive changelog replay, Waiting for Customer pauses, and holiday calendars." />
+  <meta property="og:url" content="https://dayinportugal-coder.github.io/clearsla/guides/jira-sla-tracking.html" />
+  <link rel="stylesheet" href="../guides.css" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Jira Cloud & JSM SLA Tracking: Business Hours, Pause Rules & Retroactive Replay","description":"Track business-hours SLAs in Jira Software and Jira Service Management in 60 seconds with retroactive changelog replay, Waiting for Customer pauses, and holiday calendars.","datePublished":"2026-12-20","dateModified":"2026-12-20","author":{"@type":"Person","name":"Pedro Carvalho"},"publisher":{"@type":"Organization","name":"Pedro Carvalho Apps"},"mainEntityOfPage":"https://dayinportugal-coder.github.io/clearsla/guides/jira-sla-tracking.html"}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Does ClearSLA work in Jira Software projects as well as Jira Service Management?","acceptedAnswer":{"@type":"Answer","text":"Yes. ClearSLA works in both Jira Software and Jira Service Management on Jira Cloud."}},{"@type":"Question","name":"Will ClearSLA calculate SLAs for issues that were created before installation?","acceptedAnswer":{"@type":"Answer","text":"Yes. ClearSLA replays native Jira status changelogs retroactively so existing issues immediately show accurate elapsed and remaining business time."}}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"ClearSLA","item":"https://dayinportugal-coder.github.io/clearsla/"},{"@type":"ListItem","position":2,"name":"Guides","item":"https://dayinportugal-coder.github.io/clearsla/guides/"},{"@type":"ListItem","position":3,"name":"Jira Cloud & JSM SLA Tracking: Business Hours, Pause Rules & Retroactive Replay","item":"https://dayinportugal-coder.github.io/clearsla/guides/jira-sla-tracking.html"}]}</script>
+</head>
+<body>
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="../index.html">
+      <span class="brand-mark">CS</span>
+      <span>ClearSLA</span>
+      <span class="brand-sub">for Jira Cloud & JSM</span>
+    </a>
+    <nav class="site-nav" aria-label="Primary">
+      <a href="../index.html">Overview</a>
+      <a href="../docs.html">Documentation</a>
+      <a href="../guides/index.html" aria-current="page">Guides</a>
+      <a href="../security.html">Security</a>
+      <a href="../support.html">Support</a>
+    </nav>
+  </div>
+</header>
+<main class="container">
+  <div class="breadcrumb"><a href="../index.html">ClearSLA</a> / <a href="./index.html">Guides</a></div>
+  <span class="eyebrow">Jira SLA Setup Guide</span>
+  <h1>Jira Cloud & JSM SLA Tracking: Business Hours, Pause Rules & Retroactive Replay</h1>
+  <p class="lead">Whether you run Jira Software without JSM licenses or need cleaner business-hours SLA rules in Jira Service Management, you shouldn't wait weeks for historical SLA data to populate. Here is how retroactive SLA tracking works.</p>
+  <div class="meta">Updated December 20, 2026 &middot; ClearSLA for Jira Cloud & Jira Service Management &middot; 100% Runs on Atlassian</div>
+
+  
+  <h2>Why teams struggle with Jira SLA tracking</h2>
+  <p>Engineering support teams, MSPs, and IT service desks consistently run into three issues when setting up SLAs in Jira Cloud:</p>
+  <ul>
+    <li><strong>No native SLAs in Jira Software:</strong> Product and DevOps teams handling P1 bugs in Jira Software don't want to buy separate JSM agent seats just to track response and resolution targets.</li>
+    <li><strong>False overnight breaches:</strong> Without business-hours calendars and custom holiday exclusions, a ticket opened Friday at 17:45 looks breached by Monday morning.</li>
+    <li><strong>Blank dashboards on day one:</strong> Most SLA apps only start counting from install time forward, leaving existing open tickets without accurate elapsed time.</li>
+  </ul>
+
+  <figure class="screenshot">
+    <img src="../assets/highlight-1-issue-sla.png" alt="ClearSLA live SLA sidebar badge on a Jira Cloud issue" loading="lazy" />
+    <figcaption>ClearSLA displays live On Track, At Risk, Breached, Paused, and Met badges directly in the Jira issue sidebar.</figcaption>
+  </figure>
+
+  <h2>How ClearSLA solves all three in 60 seconds</h2>
+  <ul>
+    <li><strong>Retroactive changelog replay:</strong> ClearSLA replays native Jira status changelogs on install so existing issues immediately display exact elapsed and remaining business time.</li>
+    <li><strong>3 one-click starter templates:</strong> Activate <em>First Response 4h</em>, <em>P1 Bug Resolution 8h</em>, or <em>Standard Resolution 3d</em> immediately, or define custom rules by issue type and priority.</li>
+    <li><strong>Smart business-hours calendars:</strong> Exclude weekends, after-hours, and custom holiday dates with configurable UTC offsets, and automatically pause clocks on <code>Waiting for Customer</code> or <code>On Hold</code>.</li>
+  </ul>
+
+  <figure class="screenshot">
+    <img src="../assets/highlight-2-rules-calendar.png" alt="ClearSLA rules and business-hours calendar configuration in Jira Cloud" loading="lazy" />
+    <figcaption>Configure target business hours, start/pause/stop statuses, working schedules, and holiday dates per project.</figcaption>
+  </figure>
+
+  <h2>Related guide</h2>
+  <ul>
+    <li><a href="./jira-sla-breach-alerts.html">Automated Jira SLA Breach Alerts &amp; Compliance CSV Reporting</a></li>
+  </ul>
+
+  <h2>Frequently Asked Questions</h2>
+  <div class="faq-item"><h3>Does ClearSLA work in Jira Software projects as well as Jira Service Management?</h3><p>Yes. ClearSLA works in both Jira Software and Jira Service Management on Jira Cloud.</p></div>
+  <div class="faq-item"><h3>Will ClearSLA calculate SLAs for issues that were created before installation?</h3><p>Yes. ClearSLA replays native Jira status changelogs retroactively so existing issues immediately show accurate elapsed and remaining business time.</p></div>
+
+  <div class="cta-box">
+    <h2>About ClearSLA for Jira Cloud & Jira Service Management</h2>
+    <p>ClearSLA is built 100% on Atlassian Forge (<strong>Runs on Atlassian</strong>) with zero external servers and zero data egress. Currently submitted for Atlassian Marketplace review &mdash; email <a href="mailto:dayinportugal@gmail.com">dayinportugal@gmail.com</a> for release notification or technical documentation questions.</p>
+    <div class="cta-actions">
+      <a class="btn btn-primary" href="../docs.html">Read full documentation</a>
+      <a class="btn btn-secondary" href="../security.html">Security &amp; data residency</a>
+    </div>
+  </div>
+</main>
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-links">
+      <a href="../index.html">Overview</a>
+      <a href="../docs.html">Documentation</a>
+      <a href="../guides/index.html">Guides</a>
+      <a href="../security.html">Security</a>
+      <a href="../privacy.html">Privacy</a>
+      <a href="../terms.html">Terms</a>
+      <a href="../support.html">Support</a>
+    </div>
+    <div>More B2B apps by Pedro Carvalho Apps:
+      <a href="https://dayinportugal-coder.github.io/clearsubitems-docs/">ClearSubitems (monday.com)</a> &middot; <a href="https://dayinportugal-coder.github.io/epicpivot/">EpicPivot (Jira)</a> &middot; <a href="https://dayinportugal-coder.github.io/clearapprove/">ClearApprove (Confluence)</a> &middot; <a href="https://dayinportugal-coder.github.io/clearcheck/">ClearCheck (Jira)</a>
+    </div>
+    <div>Vendor: Pedro Carvalho Apps &middot; <a href="mailto:dayinportugal@gmail.com">dayinportugal@gmail.com</a></div>
+  </div>
+</footer>
+</body>
+</html>
