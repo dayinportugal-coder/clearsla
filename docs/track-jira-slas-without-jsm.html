@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Track Jira SLAs Without JSM: Business-Hours Guide</title>
+  <meta name="description" content="Track response and resolution SLAs in Jira Software without Jira Service Management, using business hours, pause statuses, and changelog replay." />
+  <link rel="canonical" href="https://dayinportugal-coder.github.io/clearsla/track-jira-slas-without-jsm.html" />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="Track Jira SLAs Without JSM: Business-Hours Guide" />
+  <meta property="og:description" content="Track response and resolution SLAs in Jira Software without Jira Service Management, using business hours, pause statuses, and changelog replay." />
+  <meta property="og:url" content="https://dayinportugal-coder.github.io/clearsla/track-jira-slas-without-jsm.html" />
+  <link rel="stylesheet" href="./guides.css" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"How to Track Jira SLAs Without Jira Service Management (JSM)","description":"Track response and resolution SLAs in Jira Software without Jira Service Management, using business hours, pause statuses, and changelog replay.","datePublished":"2026-12-23","dateModified":"2026-12-23","author":{"@type":"Person","name":"Pedro Carvalho"},"publisher":{"@type":"Organization","name":"Day in Portugal"},"mainEntityOfPage":"https://dayinportugal-coder.github.io/clearsla/track-jira-slas-without-jsm.html"}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Do I need Jira Service Management to use ClearSLA?","acceptedAnswer":{"@type":"Answer","text":"No. ClearSLA works natively in both Jira Software and Jira Service Management on Jira Cloud."}},{"@type":"Question","name":"Does ClearSLA calculate SLAs for tickets that were already open before install?","acceptedAnswer":{"@type":"Answer","text":"Yes. ClearSLA replays native Jira status changelogs retroactively, so existing open and recently closed issues immediately show accurate elapsed and remaining business time."}},{"@type":"Question","name":"How does ClearSLA classify SLA status?","acceptedAnswer":{"@type":"Answer","text":"ClearSLA uses six clear states: On Track (<75% elapsed), At Risk (75% to <100% elapsed), Breached (>=100% elapsed), Paused (currently in a configured pause status), Met (stopped within target), and Breached (Done) (stopped after exceeding target)."}},{"@type":"Question","name":"Will automated breach comments spam our issues?","acceptedAnswer":{"@type":"Answer","text":"No. ClearSLA tracks alerted issues in Atlassian Forge storage and posts at most a single deduplicated breach alert comment per open issue."}}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Day in Portugal Apps","item":"https://dayinportugal-coder.github.io/"},{"@type":"ListItem","position":2,"name":"ClearSLA","item":"https://dayinportugal-coder.github.io/clearsla/"},{"@type":"ListItem","position":3,"name":"How to Track Jira SLAs Without Jira Service Management (JSM)","item":"https://dayinportugal-coder.github.io/clearsla/track-jira-slas-without-jsm.html"}]}</script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="./index.html">
+        <span class="brand-mark">CS</span>
+        <span>ClearSLA</span>
+        <span class="brand-sub">/ Jira Cloud SLA Tracking</span>
+      </a>
+      <nav class="site-nav" aria-label="ClearSLA navigation">
+        <a href="./index.html">Overview</a>
+        <a href="./docs.html">Docs</a>
+        <a href="./guides/index.html">Guides</a>
+        <a href="https://dayinportugal-coder.github.io/">All Apps</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <a href="https://dayinportugal-coder.github.io/">All Apps</a> &rsaquo;
+      <a href="./index.html">ClearSLA</a> &rsaquo;
+      <span>Guide</span>
+    </nav>
+
+    <p class="eyebrow">Jira Cloud SLA Guide</p>
+    <h1>How to Track Jira SLAs Without Jira Service Management (JSM)</h1>
+    <p class="lead">Engineering, DevOps, and internal ops teams often manage bugs, P1 incidents, and partner requests inside Jira Software—where native SLA timers do not exist. Here is how to run accurate business-hours SLAs without migrating to JSM.</p>
+    <p class="meta">Updated 2026-12-23 &middot; 6 min read &middot; By Pedro Carvalho</p>
+
+
+    <h2>Why Jira Software Teams Need SLAs Without Buying JSM</h2>
+    <p>Jira Service Management includes built-in SLA calendars, but moving an engineering or operations team into JSM just for response and resolution timers creates real friction: separate agent licensing, dual-project ticket mirroring, and broken sprint boards. Meanwhile, trying to fake SLAs with Jira Software's native <em>Due Date</em> field breaks down fast:</p>
+    <ul>
+      <li><strong>Calendar time vs. business hours:</strong> A 4-hour response SLA on a Friday at 17:30 should not breach at 21:30 Friday night—it should resume Monday morning at 09:00.</li>
+      <li><strong>No pause statuses:</strong> When a ticket moves to <em>Waiting for Customer</em> or <em>On Hold</em>, a static Due Date keeps ticking and creates false breaches.</li>
+      <li><strong>No visibility on existing tickets:</strong> Even if you add a Jira Automation rule today, it cannot retroactively compute elapsed business time for open tickets created last week.</li>
+    </ul>
+
+    <h2>Native Jira Automation Workaround vs. Dedicated Forge SLA Tracker</h2>
+    <p>You can approximate a basic deadline in Jira Software using Jira Automation: trigger on <em>Issue Created</em>, set a custom <em>Target Date</em> using smart values like <code>{{now.plusBusinessDays(1)}}</code>, and run a scheduled JQL check for overdue issues. That works for rough 1-day or 3-day day-level targets, but it cannot calculate sub-day business-hour clocks, exclude regional holidays, or pause and resume across multiple <em>Waiting for Customer</em> cycles.</p>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Capability</th>
+            <th>Jira Automation + Due Date</th>
+            <th>ClearSLA in Jira Software &amp; JSM</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Business hours &amp; timezones</td>
+            <td>Whole business days only</td>
+            <td>Custom working hours (default Mon–Fri, 09:00–18:00), UTC offset, and YYYY-MM-DD holiday list</td>
+          </tr>
+          <tr>
+            <td>Pause &amp; resume statuses</td>
+            <td>Not supported reliably</td>
+            <td>Configure Start, Pause (e.g. <em>Waiting for Customer</em>, <em>On Hold</em>), and Stop statuses</td>
+          </tr>
+          <tr>
+            <td>Existing open issues</td>
+            <td>No historical calculation</td>
+            <td>Retroactive changelog replay computes accurate elapsed time immediately on install</td>
+          </tr>
+          <tr>
+            <td>In-issue visibility</td>
+            <td>Plain date field</td>
+            <td>Live ClearSLA sidebar card showing remaining or overdue business time</td>
+          </tr>
+          <tr>
+            <td>Breach alerts &amp; filtering</td>
+            <td>Custom rules to maintain</td>
+            <td>Auto-applies <code>sla-at-risk</code> and <code>sla-breached</code> labels + deduplicated alert comment</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2>60-Second Setup in Jira Software with ClearSLA</h2>
+    <ol>
+      <li><strong>Install ClearSLA</strong> from the Atlassian Marketplace on your Jira Cloud site (runs 100% on Atlassian Forge with zero external servers).</li>
+      <li><strong>Open your project sidebar</strong> and click <strong>ClearSLA</strong>. Two starter rules—<em>First Response 4h</em> and <em>Standard Resolution 3d</em>—are preloaded so the Compliance Dashboard works right away via retroactive changelog replay.</li>
+      <li><strong>Customize rules &amp; templates:</strong> Add the <em>P1 Bug Resolution 8h</em> starter template or create custom rules defining Target Business Hours, Start Statuses, Pause Statuses, and Stop Statuses.</li>
+      <li><strong>Set your calendar:</strong> Under <em>Business Hours &amp; Holidays</em>, set your working hours, UTC offset in minutes (for example, <code>+60</code> for UTC+1 or <code>-300</code> for UTC-5), and comma-separated holiday dates in <code>YYYY-MM-DD</code> format.</li>
+      <li><strong>Add the Dashboard Gadget:</strong> Drop the <em>ClearSLA Compliance Summary</em> gadget onto any Jira Dashboard so leads see Met, At Risk, and Breached totals at a glance.</li>
+    </ol>
+
+    <h2>Troubleshooting JQL Filtering for Non-JSM SLAs</h2>
+    <p>Once auto-labeling is enabled in ClearSLA, you do not need custom JQL functions to build escalation queues or Kanban swimlanes. Simply filter with standard Jira labels:</p>
+    <ul>
+      <li><strong>Breached queue:</strong> <code>project = OPS AND labels = "sla-breached" AND statusCategory != Done</code></li>
+      <li><strong>At-risk queue (&ge;75% elapsed):</strong> <code>project = OPS AND labels = "sla-at-risk" AND statusCategory != Done</code></li>
+    </ul>
+
+    <h2>Frequently Asked Questions</h2>
+      <div class="faq-item">
+        <h3>Do I need Jira Service Management to use ClearSLA?</h3>
+        <p>No. ClearSLA works natively in both Jira Software and Jira Service Management on Jira Cloud.</p>
+      </div>
+      <div class="faq-item">
+        <h3>Does ClearSLA calculate SLAs for tickets that were already open before install?</h3>
+        <p>Yes. ClearSLA replays native Jira status changelogs retroactively, so existing open and recently closed issues immediately show accurate elapsed and remaining business time.</p>
+      </div>
+      <div class="faq-item">
+        <h3>How does ClearSLA classify SLA status?</h3>
+        <p>ClearSLA uses six clear states: On Track (<75% elapsed), At Risk (75% to <100% elapsed), Breached (>=100% elapsed), Paused (currently in a configured pause status), Met (stopped within target), and Breached (Done) (stopped after exceeding target).</p>
+      </div>
+      <div class="faq-item">
+        <h3>Will automated breach comments spam our issues?</h3>
+        <p>No. ClearSLA tracks alerted issues in Atlassian Forge storage and posts at most a single deduplicated breach alert comment per open issue.</p>
+      </div>
+
+    <section class="cta-box">
+      <h2>Start tracking business-hours SLAs in Jira Software</h2>
+      <p>Go from install to live sidebar SLA timers, retroactive changelog replay, and 1-click CSV compliance exports in under 60 seconds—100% Runs on Atlassian.</p>
+      <div class="cta-actions">
+        <a class="btn btn-primary" href="./index.html">Explore ClearSLA</a>
+        <a class="btn btn-secondary" href="./docs.html">Read Setup Docs</a>
+      </div>
+    </section>
+
+    <section style="margin-top:32px; padding-top:20px; border-top:1px solid var(--border);">
+      <p><strong>Related reading:</strong> <a href="./jira-sla-breach-reporting-guide.html">Business-Hours SLA Timers, Pause Rules & Breach Reporting Guide</a> &middot; <a href="./index.html">ClearSLA Overview</a> &middot; <a href="https://dayinportugal-coder.github.io/">All Day in Portugal B2B Apps</a></p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div>ClearSLA &middot; Published by Pedro Carvalho (Day in Portugal) &middot; 100% Runs on Atlassian</div>
+      <div class="footer-links">
+        <a href="./index.html">Overview</a>
+        <a href="./privacy.html">Privacy</a>
+        <a href="./terms.html">Terms</a>
+        <a href="https://dayinportugal-coder.github.io/">App Hub</a>
+        <a href="mailto:dayinportugal@gmail.com">dayinportugal@gmail.com</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Jira SLA Breach Reporting & Pause Rules Guide</title>
+  <meta name="description" content="Fix inaccurate Jira SLA timers with business-hours calendars, pause statuses, deduplicated breach alerts, and clean CSV compliance reports." />
+  <link rel="canonical" href="https://dayinportugal-coder.github.io/clearsla/jira-sla-breach-reporting-guide.html" />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="Jira SLA Breach Reporting & Pause Rules Guide" />
+  <meta property="og:description" content="Fix inaccurate Jira SLA timers with business-hours calendars, pause statuses, deduplicated breach alerts, and clean CSV compliance reports." />
+  <meta property="og:url" content="https://dayinportugal-coder.github.io/clearsla/jira-sla-breach-reporting-guide.html" />
+  <link rel="stylesheet" href="./guides.css" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Business-Hours SLA Timers, Pause Conditions, and Breach Reporting in Jira","description":"Fix inaccurate Jira SLA timers with business-hours calendars, pause statuses, deduplicated breach alerts, and clean CSV compliance reports.","datePublished":"2026-12-23","dateModified":"2026-12-23","author":{"@type":"Person","name":"Pedro Carvalho"},"publisher":{"@type":"Organization","name":"Day in Portugal"},"mainEntityOfPage":"https://dayinportugal-coder.github.io/clearsla/jira-sla-breach-reporting-guide.html"}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How do I configure regional holidays and timezones in ClearSLA?","acceptedAnswer":{"@type":"Answer","text":"Open Project Sidebar > ClearSLA > Business Hours & Holidays. Set your working hours (default Mon–Fri, 09:00–18:00), enter your UTC offset in minutes (for example, +60 for UTC+1), and list holiday dates in comma-separated YYYY-MM-DD format."}},{"@type":"Question","name":"What happens when an issue moves into Waiting for Customer?","acceptedAnswer":{"@type":"Answer","text":"If Waiting for Customer is listed in the rule's Pause Statuses, ClearSLA freezes the SLA clock and marks the issue as Paused until it transitions back to an active status."}},{"@type":"Question","name":"Can I show SLA compliance on a standard Jira Dashboard?","acceptedAnswer":{"@type":"Answer","text":"Yes. Add the ClearSLA Compliance Summary gadget to any Jira Dashboard to display live compliance totals alongside your sprint or operations gadgets."}},{"@type":"Question","name":"Does ClearSLA export compliance reports to CSV?","acceptedAnswer":{"@type":"Answer","text":"Yes. ClearSLA includes 1-click CSV compliance exports directly from the Compliance Dashboard for leadership reviews and customer SLA reporting."}}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Day in Portugal Apps","item":"https://dayinportugal-coder.github.io/"},{"@type":"ListItem","position":2,"name":"ClearSLA","item":"https://dayinportugal-coder.github.io/clearsla/"},{"@type":"ListItem","position":3,"name":"Business-Hours SLA Timers, Pause Conditions, and Breach Reporting in Jira","item":"https://dayinportugal-coder.github.io/clearsla/jira-sla-breach-reporting-guide.html"}]}</script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="./index.html">
+        <span class="brand-mark">CS</span>
+        <span>ClearSLA</span>
+        <span class="brand-sub">/ Jira Cloud SLA Tracking</span>
+      </a>
+      <nav class="site-nav" aria-label="ClearSLA navigation">
+        <a href="./index.html">Overview</a>
+        <a href="./docs.html">Docs</a>
+        <a href="./guides/index.html">Guides</a>
+        <a href="https://dayinportugal-coder.github.io/">All Apps</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <a href="https://dayinportugal-coder.github.io/">All Apps</a> &rsaquo;
+      <a href="./index.html">ClearSLA</a> &rsaquo;
+      <span>Guide</span>
+    </nav>
+
+    <p class="eyebrow">SLA Troubleshooting & Reporting</p>
+    <h1>Business-Hours SLA Timers, Pause Conditions, and Breach Reporting in Jira</h1>
+    <p class="lead">An SLA report that cries wolf over weekend hours or customer delays gets ignored by engineers within a month. Here is how to configure pause conditions, holiday calendars, and breach reporting so every alert counts.</p>
+    <p class="meta">Updated 2026-12-23 &middot; 6 min read &middot; By Pedro Carvalho</p>
+
+
+    <h2>Why Teams Stop Trusting Their Jira SLA Reports</h2>
+    <p>Most SLA rollouts fail for operational reasons, not technical ones. Four misconfigurations account for almost every false breach:</p>
+    <ol>
+      <li><strong>Missing pause statuses:</strong> Tickets waiting three days for a customer log file or third-party vendor show up as "Breached" because the pause list only included <em>On Hold</em> and forgot <em>Waiting for Customer</em>.</li>
+      <li><strong>Wrong timezone offset:</strong> A European team running on a UTC-0 default or US offset triggers "At Risk" alerts an hour too early or too late.</li>
+      <li><strong>Unlisted public holidays:</strong> National holidays without coverage burn 9 business hours off every open ticket.</li>
+      <li><strong>Alert fatigue from repeated comments:</strong> Hourly scripts that keep posting "SLA BREACHED" comments bury real engineering discussion and cause teams to mute notifications.</li>
+    </ol>
+
+    <h2>Designing Clean Start, Pause, and Stop Conditions</h2>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>SLA Rule Example</th>
+            <th>Start Statuses</th>
+            <th>Pause Statuses</th>
+            <th>Stop Statuses</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>First Response (4h)</td>
+            <td>Open, To Do, Triage</td>
+            <td>Waiting for Customer</td>
+            <td>In Progress, Responded, Done</td>
+          </tr>
+          <tr>
+            <td>P1 Bug Resolution (8h)</td>
+            <td>Open, Triaged, In Progress</td>
+            <td>Waiting for Customer, Blocked (External)</td>
+            <td>Resolved, Done, Closed</td>
+          </tr>
+          <tr>
+            <td>Standard Resolution (3d)</td>
+            <td>Open, To Do, In Progress</td>
+            <td>Waiting for Customer, On Hold</td>
+            <td>Done, Resolved, Closed</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p>In ClearSLA, these exact rule patterns are available as one-click starter templates (<em>First Response 4h</em>, <em>P1 Bug Resolution 8h</em>, and <em>Standard Resolution 3d</em>) or fully customizable rules under <em>Project Sidebar &rarr; ClearSLA &rarr; SLA Rules</em>.</p>
+
+    <h2>Understanding the Six SLA Status States</h2>
+    <p>When reviewing a monthly compliance export, separating active breaches from already-resolved breaches prevents double counting:</p>
+    <ul>
+      <li><strong>On Track:</strong> Active clock with less than 75% of target business time elapsed.</li>
+      <li><strong>At Risk:</strong> Active clock between 75% and 100% elapsed (auto-labeled <code>sla-at-risk</code> when enabled).</li>
+      <li><strong>Breached:</strong> Active clock at or above 100% elapsed (auto-labeled <code>sla-breached</code> + single deduplicated comment when enabled).</li>
+      <li><strong>Paused:</strong> Issue is currently sitting in a configured pause status; business clock is frozen.</li>
+      <li><strong>Met:</strong> Issue reached a stop status within the target business hours.</li>
+      <li><strong>Breached (Done):</strong> Issue reached a stop status after exceeding the target—kept in historical compliance reporting so closed breaches do not vanish.</li>
+    </ul>
+
+    <h2>Troubleshooting Common SLA Calculation Issues</h2>
+    <ul>
+      <li><strong>Ticket reopened after Done:</strong> Because ClearSLA replays the native Jira status changelog, moving an issue out of a Stop status back into an active status reflects its full status history accurately without manual resets.</li>
+      <li><strong>Labels not updating immediately:</strong> ClearSLA applies and removes <code>sla-at-risk</code> and <code>sla-breached</code> on issue create/update and during its hourly background scan. Confirm Auto-Labeling is toggled on in your project's ClearSLA settings.</li>
+      <li><strong>Monthly client or leadership reporting:</strong> Use the 1-click CSV compliance export from ClearSLA's Compliance Dashboard instead of manually joining Jira issue exports with spreadsheet formulas.</li>
+    </ul>
+
+    <h2>Frequently Asked Questions</h2>
+      <div class="faq-item">
+        <h3>How do I configure regional holidays and timezones in ClearSLA?</h3>
+        <p>Open Project Sidebar > ClearSLA > Business Hours & Holidays. Set your working hours (default Mon–Fri, 09:00–18:00), enter your UTC offset in minutes (for example, +60 for UTC+1), and list holiday dates in comma-separated YYYY-MM-DD format.</p>
+      </div>
+      <div class="faq-item">
+        <h3>What happens when an issue moves into Waiting for Customer?</h3>
+        <p>If Waiting for Customer is listed in the rule's Pause Statuses, ClearSLA freezes the SLA clock and marks the issue as Paused until it transitions back to an active status.</p>
+      </div>
+      <div class="faq-item">
+        <h3>Can I show SLA compliance on a standard Jira Dashboard?</h3>
+        <p>Yes. Add the ClearSLA Compliance Summary gadget to any Jira Dashboard to display live compliance totals alongside your sprint or operations gadgets.</p>
+      </div>
+      <div class="faq-item">
+        <h3>Does ClearSLA export compliance reports to CSV?</h3>
+        <p>Yes. ClearSLA includes 1-click CSV compliance exports directly from the Compliance Dashboard for leadership reviews and customer SLA reporting.</p>
+      </div>
+
+    <section class="cta-box">
+      <h2>Clean SLA timers and breach reports inside Jira Cloud</h2>
+      <p>Configure business hours, pause statuses, holiday calendars, deduplicated breach alerts, and 1-click CSV exports in under 60 seconds with ClearSLA.</p>
+      <div class="cta-actions">
+        <a class="btn btn-primary" href="./index.html">See ClearSLA Overview</a>
+        <a class="btn btn-secondary" href="./track-jira-slas-without-jsm.html">Read Non-JSM SLA Setup Guide</a>
+      </div>
+    </section>
+
+    <section style="margin-top:32px; padding-top:20px; border-top:1px solid var(--border);">
+      <p><strong>Related reading:</strong> <a href="./track-jira-slas-without-jsm.html">How to Track Jira SLAs Without Jira Service Management</a> &middot; <a href="./index.html">ClearSLA Overview</a> &middot; <a href="https://dayinportugal-coder.github.io/">All Day in Portugal B2B Apps</a></p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div>ClearSLA &middot; Published by Pedro Carvalho (Day in Portugal) &middot; 100% Runs on Atlassian</div>
+      <div class="footer-links">
+        <a href="./index.html">Overview</a>
+        <a href="./privacy.html">Privacy</a>
+        <a href="./terms.html">Terms</a>
+        <a href="https://dayinportugal-coder.github.io/">App Hub</a>
+        <a href="mailto:dayinportugal@gmail.com">dayinportugal@gmail.com</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
