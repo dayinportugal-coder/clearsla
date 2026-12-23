@@ -347,3 +347,51 @@ figure.screenshot figcaption {
   color: var(--text-muted);
   border-top: 1px solid var(--border);
 }
+
+/* === 2026-12-23 Native SaaS UX & Mobile Safety Enhancements === */
+html, body { overflow-x: clip; }
+.site-header, header {
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+table {
+  display: block;
+  max-width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+.product-gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 20px;
+  margin: 24px 0;
+}
+.shot-card {
+  margin: 0;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  overflow: hidden;
+  background: #f8fafc;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.05);
+  transition: transform 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease;
+}
+.shot-card:hover {
+  transform: translateY(-2px);
+  border-color: #cbd5e1;
+  box-shadow: 0 8px 24px -6px rgba(15, 23, 42, 0.09);
+}
+.shot-card img { width: 100%; height: auto; display: block; border-bottom: 1px solid #e2e8f0; }
+.shot-card figcaption { padding: 12px 15px; font-size: 13.5px; color: #334155; line-height: 1.5; }
+.nav-hub {
+  border: 1px solid #e2e8f0;
+  border-radius: 999px;
+  padding: 3px 10px !important;
+  font-size: 12.5px !important;
+  background: #f8fafc;
+  color: #475569 !important;
+}
+.nav-hub:hover { background: #fff; color: #0f172a !important; border-color: #cbd5e1; }
+@media (max-width: 720px) {
+  .product-gallery { grid-template-columns: 1fr; }
+  pre, code { max-width: 100%; overflow-x: auto; }
+}

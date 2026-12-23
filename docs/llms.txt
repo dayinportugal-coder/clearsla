@@ -1,0 +1,37 @@
+# ClearSLA for Jira Cloud
+
+> Native business-hours SLA tracking, pause conditions, and breach alerts for Jira Software and Jira Service Management Cloud, built 100% on Atlassian Forge.
+
+## Overview
+- **Publisher:** Pedro Carvalho (Day in Portugal)
+- **Platform:** Jira Cloud & JSM
+- **Website:** https://dayinportugal-coder.github.io/clearsla/
+- **Product Suite Hub:** https://dayinportugal-coder.github.io/
+- **Support & Contact:** dayinportugal@gmail.com
+- **Last Updated:** 2026-12-23
+
+## Key Capabilities
+- Track response and resolution SLAs in standard Jira Software projects without paying for JSM agent seats.
+- Custom business-hours calendars, timezones, and holiday schedules.
+- Automatic pause and resume rules (e.g., Waiting for Customer).
+- Live issue-panel SLA countdown badges and proactive breach alerts.
+- Compliance dashboard showing met vs. breached SLA percentages by priority and team.
+
+## Pages & Documentation
+- [Documentation — ClearSLA for Jira Cloud & JSM](https://dayinportugal-coder.github.io/clearsla/docs.html): Setup guide, SLA rule configuration, business-hours calendars, automated breach alerts, and CSV export documentation for ClearSLA.
+- [ClearSLA Guides — Jira Cloud & Jira Service Management](https://dayinportugal-coder.github.io/clearsla/guides/): Practical Jira Cloud & Jira Service Management guides for ClearSLA: Jira Cloud & JSM SLA Tracking and SLA Breach Alerts & Compliance CSVs.
+- [Jira SLA Breach Alerts, Dashboard Gadget & CSV Compliance Reports — ClearSLA](https://dayinportugal-coder.github.io/clearsla/guides/jira-sla-breach-alerts.html): Prevent missed SLAs in Jira Cloud and JSM with automatic sla-at-risk and sla-breached labels, deduplicated breach comments, Dashboard Gadgets, and 1-click CSV exports.
+- [Jira Cloud & JSM Business-Hours SLA Tracking Guide — ClearSLA](https://dayinportugal-coder.github.io/clearsla/guides/jira-sla-tracking.html): Track business-hours SLAs in Jira Software and Jira Service Management in 60 seconds with retroactive changelog replay, Waiting for Customer pauses, and holiday calendars.
+- [ClearSLA — Jira Cloud Business-Hours SLA Tracker](https://dayinportugal-coder.github.io/clearsla/): Business-hours SLA tracking, pause statuses, retroactive changelog replay, breach alerts, and CSV exports for Jira Cloud and JSM. Runs on Atlassian.
+- [Jira SLA Breach Reporting & Pause Rules Guide](https://dayinportugal-coder.github.io/clearsla/jira-sla-breach-reporting-guide.html): Fix inaccurate Jira SLA timers with business-hours calendars, pause statuses, deduplicated breach alerts, and clean CSV compliance reports.
+- [Jira Cloud SLA Tracker — Lightweight Time to SLA Alternative for Jira Software & JSM | ClearSLA](https://dayinportugal-coder.github.io/clearsla/jira-sla-tracker-alternative.html): Compare ClearSLA vs heavier legacy Jira SLA apps. Business-hours SLA tracking, pause rules, retroactive changelog replay, breach alerts, and RFC 4180 CSV export — 100% Runs on Atlassian.
+- [Privacy Policy — ClearSLA](https://dayinportugal-coder.github.io/clearsla/privacy.html): Privacy Policy for ClearSLA by Pedro Carvalho Apps. 100% Runs on Atlassian Forge with zero external servers and zero personal data collection.
+- [Security & Data Residency — ClearSLA](https://dayinportugal-coder.github.io/clearsla/security.html): Security architecture, minimal OAuth scopes, and Runs on Atlassian data residency guarantees for ClearSLA.
+- [Support — ClearSLA](https://dayinportugal-coder.github.io/clearsla/support.html): Written support channels and bug reporting for ClearSLA by Pedro Carvalho Apps.
+- [Terms of Service — ClearSLA](https://dayinportugal-coder.github.io/clearsla/terms.html): Terms of Service and EULA for ClearSLA for Jira Cloud & JSM by Pedro Carvalho Apps.
+- [Track Jira SLAs Without JSM: Business-Hours Guide](https://dayinportugal-coder.github.io/clearsla/track-jira-slas-without-jsm.html): Track response and resolution SLAs in Jira Software without Jira Service Management, using business hours, pause statuses, and changelog replay.
+
+## Frequently Asked Questions
+- **Can I track SLAs in Jira Software without Jira Service Management?** Yes. ClearSLA brings full business-hours SLA tracking, pause rules, and breach alerts directly to Jira Software Cloud projects as well as JSM.
+- **Does ClearSLA support custom business hours and holidays?** Yes. You can configure working days, hours, timezones, and regional holidays so SLA clocks only run during active support hours.
+- **Does ClearSLA process Jira issues on external servers?** No. ClearSLA runs natively on Atlassian Forge with zero external backend.
