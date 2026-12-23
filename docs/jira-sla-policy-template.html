@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Jira SLA Policy Matrix Template (P1–P4 Without JSM)</title>
+  <meta name="description" content="Practical P1–P4 Jira SLA policy template with response and resolution targets, business hours, pause rules, and escalation alerts without JSM." />
+  <link rel="canonical" href="https://dayinportugal-coder.github.io/clearsla/jira-sla-policy-template.html" />
+  <meta name="robots" content="index, follow" />
+  <meta name="author" content="Pedro Carvalho" />
+  <meta name="theme-color" content="#0c66e4" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="ClearSLA for Jira Cloud" />
+  <meta property="og:title" content="Jira SLA Policy Matrix Template (P1–P4 Without JSM)" />
+  <meta property="og:description" content="Practical P1–P4 Jira SLA policy template with response and resolution targets, business hours, pause rules, and escalation alerts without JSM." />
+  <meta property="og:url" content="https://dayinportugal-coder.github.io/clearsla/jira-sla-policy-template.html" />
+  <meta property="og:image" content="https://dayinportugal-coder.github.io/clearsla/assets/highlight-1-issue-sla.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:creator" content="@_peterk" />
+  <meta name="twitter:title" content="Jira SLA Policy Matrix Template (P1–P4 Without JSM)" />
+  <meta name="twitter:description" content="Practical P1–P4 Jira SLA policy template with response and resolution targets, business hours, pause rules, and escalation alerts without JSM." />
+  <meta name="twitter:image" content="https://dayinportugal-coder.github.io/clearsla/assets/highlight-1-issue-sla.png" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2064%2064%27%3E%3Crect%20width%3D%2764%27%20height%3D%2764%27%20rx%3D%2714%27%20fill%3D%27%230c66e4%27/%3E%3Ctext%20x%3D%2732%27%20y%3D%2742%27%20font-family%3D%27system-ui%2Csans-serif%27%20font-size%3D%2726%27%20font-weight%3D%27700%27%20fill%3D%27%23ffffff%27%20text-anchor%3D%27middle%27%3ECS%3C/text%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="./guides.css" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Jira SLA Policy Matrix Template (P1–P4) Without Jira Service Management","description":"Practical P1–P4 Jira SLA policy template with response and resolution targets, business hours, pause rules, and escalation alerts without JSM.","datePublished":"2026-12-23","dateModified":"2026-12-23","author":{"@type":"Person","name":"Pedro Carvalho"},"publisher":{"@type":"Organization","name":"Day in Portugal"},"mainEntityOfPage":"https://dayinportugal-coder.github.io/clearsla/jira-sla-policy-template.html"}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"HowTo","name":"How to implement a P1–P4 SLA policy in Jira Software without JSM","description":"Practical P1–P4 Jira SLA policy template with response and resolution targets, business hours, pause rules, and escalation alerts without JSM.","step":[{"@type":"HowToStep","position":1,"name":"Define P1–P4 response and resolution targets","text":"Separate 24/7 P1 outages from business-hours P2–P4 tickets so targets are realistic and enforceable."},{"@type":"HowToStep","position":2,"name":"Configure your business-hours calendar and holidays","text":"Set working days, shift hours, timezone, and public holidays so overnight and weekend time does not trigger false breaches."},{"@type":"HowToStep","position":3,"name":"Set explicit start, pause, and stop statuses","text":"Start on Open/To Do, pause on Waiting for Customer or Pending Info, and stop on Resolved/Done."},{"@type":"HowToStep","position":4,"name":"Enable at-risk labels, escalation alerts, and CSV reporting","text":"Apply sla-at-risk and sla-breached labels automatically, replay existing ticket changelogs, and export monthly compliance CSVs."}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Can we enforce P1–P4 SLAs in standard Jira Software without JSM?","acceptedAnswer":{"@type":"Answer","text":"Yes. ClearSLA runs natively inside Jira Software Cloud as well as Jira Service Management, giving you business-hours countdown timers, pause conditions, breach alerts, and compliance dashboards without JSM agent licensing."}},{"@type":"Question","name":"Should P1 Critical incidents run on a 24/7 clock or business hours?","acceptedAnswer":{"@type":"Answer","text":"Run P1 production outages on a 24/7 calendar if you have on-call coverage, and run P2–P4 tickets on your team's business-hours calendar with regional public holidays excluded."}},{"@type":"Question","name":"Which Jira statuses should pause the SLA clock?","acceptedAnswer":{"@type":"Answer","text":"Pause only when the ticket is genuinely blocked outside your team—most commonly 'Waiting for Customer', 'Waiting for Vendor', or 'Pending Approval'. Never pause on internal handoffs like 'In Review' or 'In QA'."}},{"@type":"Question","name":"What happens to tickets that were already open before we created the SLA policy?","acceptedAnswer":{"@type":"Answer","text":"ClearSLA supports retroactive changelog replay, calculating accurate elapsed business hours and breach status for existing issues based on their Jira status history."}},{"@type":"Question","name":"Does ClearSLA send our Jira tickets to external servers?","acceptedAnswer":{"@type":"Answer","text":"No. ClearSLA is built 100% on Atlassian Forge (Runs on Atlassian), keeping all SLA rules and issue metrics inside Atlassian Cloud. Free (€0) up to 10 users, with a 30-day free trial."}}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Day in Portugal Apps","item":"https://dayinportugal-coder.github.io/"},{"@type":"ListItem","position":2,"name":"ClearSLA","item":"https://dayinportugal-coder.github.io/clearsla/"},{"@type":"ListItem","position":3,"name":"Jira SLA Policy Matrix Template (P1–P4) Without Jira Service Management","item":"https://dayinportugal-coder.github.io/clearsla/jira-sla-policy-template.html"}]}</script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="./index.html">
+        <span class="brand-mark">CS</span>
+        <span>ClearSLA</span>
+        <span class="brand-sub">/ Jira Cloud SLA Tracking</span>
+      </a>
+      <nav class="site-nav" aria-label="ClearSLA navigation">
+        <a href="./index.html">Overview</a>
+        <a href="./docs.html">Docs</a>
+        <a href="./guides/index.html">Guides</a>
+        <a href="https://dayinportugal-coder.github.io/">All Apps</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <a href="https://dayinportugal-coder.github.io/">All Apps</a> &rsaquo;
+      <a href="./index.html">ClearSLA</a> &rsaquo;
+      <span>Jira SLA Policy Template</span>
+    </nav>
+
+    <p class="eyebrow">Jira Cloud Template & How-To</p>
+    <h1>Jira SLA Policy Matrix Template (P1–P4) Without Jira Service Management</h1>
+    <p class="lead">Engineering, IT, and B2B support teams running on Jira Software still need clear response and resolution commitments—without paying for Jira Service Management agent seats. Copy this P1–P4 SLA policy matrix, customize the business-hours calendar and pause statuses, and track live countdowns directly inside Jira Cloud.</p>
+    <p class="meta">Updated December 23, 2026 &middot; By Pedro Carvalho (Day in Portugal) &middot; 100% Runs on Atlassian Forge</p>
+
+    <h2>P1–P4 Jira SLA Policy Matrix Template</h2>
+    <p>Use this baseline matrix for B2B SaaS support, internal IT, or platform engineering queues. Adjust the hour targets to match your contract commitments and team size.</p>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Priority</th>
+            <th>Scope / Examples</th>
+            <th>First Response</th>
+            <th>Resolution Target</th>
+            <th>Clock</th>
+            <th>Pause Statuses</th>
+            <th>Warning Alert</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>P1 — Critical</strong></td>
+            <td>Production outage, data loss, checkout or login down for all users</td>
+            <td>15 mins</td>
+            <td>4 hours</td>
+            <td>24/7 Calendar</td>
+            <td>None (or Customer Confirm)</td>
+            <td>At 50% elapsed</td>
+          </tr>
+          <tr>
+            <td><strong>P2 — High</strong></td>
+            <td>Core workflow degraded, workaround painful, key customer blocked</td>
+            <td>1 business hr</td>
+            <td>8 business hrs</td>
+            <td>Business Hours (Mon–Fri 09:00–18:00)</td>
+            <td>Waiting for Customer</td>
+            <td>At 75% elapsed</td>
+          </tr>
+          <tr>
+            <td><strong>P3 — Medium</strong></td>
+            <td>Non-critical bug, standard service request, workaround exists</td>
+            <td>4 business hrs</td>
+            <td>3 business days (24h)</td>
+            <td>Business Hours</td>
+            <td>Waiting for Customer, Pending Info</td>
+            <td>At 80% elapsed</td>
+          </tr>
+          <tr>
+            <td><strong>P4 — Low</strong></td>
+            <td>Minor UI defect, documentation question, non-urgent access request</td>
+            <td>1 business day (8h)</td>
+            <td>5 business days (40h)</td>
+            <td>Business Hours</td>
+            <td>Waiting for Customer, Pending Info</td>
+            <td>At 80% elapsed</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2>Copy-Paste SLA Policy Spec (Markdown / Handbook)</h2>
+    <pre><code># Support &amp; Engineering SLA Policy — [Team / Product Name]
+
+## Working Calendar
+- **Timezone:** Europe/Lisbon (UTC+0 / UTC+1)
+- **Business Hours:** Monday–Friday, 09:00–18:00 (excluding public holidays)
+- **P1 Coverage:** 24/7 on-call rotation
+
+## Clock Lifecycle Rules
+- **Start:** Issue created in status `To Do` or `Open`
+- **Pause:** Issue moved to `Waiting for Customer` or `Pending Info`
+- **Resume:** Issue moved back to `In Progress` or `Triage`
+- **Stop:** Issue moved to `Resolved`, `Done`, or `Closed`
+
+## Automated Escalation
+- **At-Risk Threshold (75–80%):** Apply `sla-at-risk` label and post a single deduplicated warning comment pinging the assignee/team lead.
+- **Breach (100%):** Apply `sla-breached` label, escalate to duty manager, and include in the weekly compliance CSV review.</code></pre>
+
+    <h2>Step-by-Step: Putting This Policy Live in Jira Cloud</h2>
+    <ol>
+      <li><strong>Create your Business Hours calendar first.</strong> Set timezone, Monday–Friday shift hours, and the year's public holidays so every rule shares one source of truth.</li>
+      <li><strong>Map one SLA rule per priority tier.</strong> Match Jira's Priority field (Highest/High/Medium/Low or P1–P4) to the response and resolution targets above.</li>
+      <li><strong>Lock down pause conditions.</strong> Confirm your workflow actually has a <code>Waiting for Customer</code> status and train agents to move tickets there only when awaiting external input.</li>
+      <li><strong>Run retroactive replay on open tickets.</strong> Backfill live countdowns on already-open issues using Jira's changelog instead of starting blind.</li>
+      <li><strong>Pin the Compliance Dashboard Gadget &amp; schedule monthly CSV exports.</strong> Track Met vs. Breached % by priority so you spot chronic bottlenecks (like P2 tickets queuing in Triage) early.</li>
+    </ol>
+
+    <h2>Common SLA Policy Mistakes to Avoid</h2>
+    <ul>
+      <li><strong>Alert spam on every status check:</strong> Make sure breach warnings are deduplicated so a ticket gets one clear escalation comment, not ten identical pings.</li>
+      <li><strong>Priority inflation:</strong> If every requester marks tickets P1, your 15-minute target collapses. Define objective P1 criteria (production outage affecting multiple users) and allow triage leads to reclassify.</li>
+      <li><strong>Reopened tickets resetting or hiding elapsed time:</strong> Decide upfront whether reopening a Done ticket resumes the original clock or starts a new SLA cycle, and document it in the policy spec.</li>
+    </ul>
+
+    <h2>Frequently Asked Questions</h2>
+      <div class="faq-item">
+        <h3>Can we enforce P1–P4 SLAs in standard Jira Software without JSM?</h3>
+        <p>Yes. ClearSLA runs natively inside Jira Software Cloud as well as Jira Service Management, giving you business-hours countdown timers, pause conditions, breach alerts, and compliance dashboards without JSM agent licensing.</p>
+      </div>
+      <div class="faq-item">
+        <h3>Should P1 Critical incidents run on a 24/7 clock or business hours?</h3>
+        <p>Run P1 production outages on a 24/7 calendar if you have on-call coverage, and run P2–P4 tickets on your team's business-hours calendar with regional public holidays excluded.</p>
+      </div>
+      <div class="faq-item">
+        <h3>Which Jira statuses should pause the SLA clock?</h3>
+        <p>Pause only when the ticket is genuinely blocked outside your team—most commonly 'Waiting for Customer', 'Waiting for Vendor', or 'Pending Approval'. Never pause on internal handoffs like 'In Review' or 'In QA'.</p>
+      </div>
+      <div class="faq-item">
+        <h3>What happens to tickets that were already open before we created the SLA policy?</h3>
+        <p>ClearSLA supports retroactive changelog replay, calculating accurate elapsed business hours and breach status for existing issues based on their Jira status history.</p>
+      </div>
+      <div class="faq-item">
+        <h3>Does ClearSLA send our Jira tickets to external servers?</h3>
+        <p>No. ClearSLA is built 100% on Atlassian Forge (Runs on Atlassian), keeping all SLA rules and issue metrics inside Atlassian Cloud. Free (€0) up to 10 users, with a 30-day free trial.</p>
+      </div>
+
+    <section class="cta-box">
+      <h2>Track P1–P4 SLAs in Jira Software without JSM seats</h2>
+      <p>ClearSLA runs 100% on Atlassian Forge with business-hours calendars, pause conditions, retroactive replay, breach alerts, and CSV exports. Free (€0) up to 10 users.</p>
+      <div class="cta-actions">
+        <a class="btn btn-primary" href="./index.html">Explore ClearSLA</a>
+        <a class="btn btn-secondary" href="./track-jira-slas-without-jsm.html">Full Guide: SLAs Without JSM</a>
+      </div>
+    </section>
+
+    <section style="margin-top:32px; padding-top:20px; border-top:1px solid var(--border);">
+      <p><strong>Related reading:</strong> <a href="./track-jira-slas-without-jsm.html">Track Jira SLAs Without JSM</a> &middot; <a href="./jira-sla-breach-reporting-guide.html">SLA Timers, Pause Rules & Breach Reporting</a> &middot; <a href="./guides/jira-sla-tracking.html">Business-Hours SLA Tracking Guide</a> &middot; <a href="./guides/jira-sla-breach-alerts.html">Automated Breach Alerts & CSV Reports</a> &middot; <a href="https://dayinportugal-coder.github.io/">All Day in Portugal B2B Apps</a></p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div>ClearSLA &middot; Published by Pedro Carvalho (Day in Portugal) &middot; 100% Runs on Atlassian</div>
+      <div class="footer-links">
+        <a href="./index.html">Overview</a>
+        <a href="./docs.html">Docs</a>
+        <a href="./privacy.html">Privacy</a>
+        <a href="./terms.html">Terms</a>
+        <a href="https://dayinportugal-coder.github.io/">App Hub</a>
+        <a href="mailto:dayinportugal@gmail.com">dayinportugal@gmail.com</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

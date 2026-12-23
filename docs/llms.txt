@@ -35,3 +35,4 @@
 - **Can I track SLAs in Jira Software without Jira Service Management?** Yes. ClearSLA brings full business-hours SLA tracking, pause rules, and breach alerts directly to Jira Software Cloud projects as well as JSM.
 - **Does ClearSLA support custom business hours and holidays?** Yes. You can configure working days, hours, timezones, and regional holidays so SLA clocks only run during active support hours.
 - **Does ClearSLA process Jira issues on external servers?** No. ClearSLA runs natively on Atlassian Forge with zero external backend.
+- [Jira SLA Policy Matrix Template (P1–P4 Without JSM)](https://dayinportugal-coder.github.io/clearsla/jira-sla-policy-template.html): Practical P1–P4 Jira SLA policy template with response and resolution targets, business hours, pause rules, and escalation alerts without JSM.
